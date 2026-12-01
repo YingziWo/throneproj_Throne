@@ -278,22 +278,6 @@ jobs:
             osx_target: "14.4"
             target: x86_64
             dest_suffix: darwin-amd64
-            common: darwin-amd64
-            launcher: ccache
-          - platform: macos-latest
-            qt_version: "6.12.1"
-            osx_target: "14.4"
-            target: arm64
-            dest_suffix: darwin-arm64
-            common: darwin-arm64
-            launcher: ccache
-          - platform: macos-15
-            qt_version: "6.4.3"
-            osx_target: "10.15"
-            target: x86_64
-            dest_suffix: darwinlegacy-amd64
-            common: darwinlegacy-amd64
-            launcher: ccache
           - platform: windows-2022
             qt_version: "6.2.13"
             target: x64
