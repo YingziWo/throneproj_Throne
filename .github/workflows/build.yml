@@ -273,11 +273,6 @@ jobs:
             dest_suffix: linux-arm64-system-qt
             common: linux-arm64
             launcher: ccache
-          - platform: macos-latest
-            qt_version: "6.12.1"
-            osx_target: "14.4"
-            target: x86_64
-            dest_suffix: darwin-amd64
           - platform: windows-2022
             qt_version: "6.2.13"
             target: x64
