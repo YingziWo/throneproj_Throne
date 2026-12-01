@@ -341,14 +341,7 @@ jobs:
           name: Throne-${{ github.sha }}-Common-${{ matrix.common }}
           path: download-artifact
       # ========================================================================================================= Qt Install
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4.5.0
-        if: contains( matrix.platform, 'macos' )
-        with:
-          version: ${{ matrix.qt_version }}
-          setup-python: true
-          cache: true
-          cache-key-prefix: QtCache-${{ matrix.dest_suffix }}
+
       # ========================================================================================================= Generate MakeFile and Build
       - name: Windows - Cache Qt and OpenSSL
         id: cache-winqt
@@ -393,17 +386,7 @@ jobs:
           ninja
           cd ..
           ./script/deploy_linux64_system_qt.sh
-      - name: macOS - Generate MakeFile and Build
-        shell: bash
-        if: contains( matrix.platform, 'macos' )
-        run: |
-          mkdir build
-          cd build
-          curl -fLso srslist.h "https://raw.githubusercontent.com/throneproj/routeprofiles/rule-set/srslist.h"
-          cmake -GNinja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DNKR_PACKAGE_MACOS=1 -DCMAKE_OSX_DEPLOYMENT_TARGET=${{ matrix.osx_target }} -DCMAKE_OSX_ARCHITECTURES=${{ matrix.target }} $LAUNCHER_ARGS ..
-          ninja
-          cd ..
-          ./script/deploy_macos.sh
+
       # ========================================================================================================= Deployments
       - &tar-deployment
         name: Tar files
